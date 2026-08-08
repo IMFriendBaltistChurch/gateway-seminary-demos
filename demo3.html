@@ -1,0 +1,768 @@
+<title>Gateway Seminary — Confluence</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sand: #E8E2D6;
+  --sand-lt: #F2EDE4;
+  --card: #FDFAF6;
+  --navy: #1C2E47;
+  --navy-lt: #253E5E;
+  --navy-muted: #A4B5C6;
+  --fg: #211F1C;
+  --muted: #6A6460;
+  --burnt: #C4581F;
+  --burnt-dk: #9E4415;
+  --rule: #D2CAC0;
+  --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --body: Verdana, Geneva, 'DejaVu Sans', sans-serif;
+  --ui: 'Trebuchet MS', 'Gill Sans MT', Calibri, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sand: #1E1B17;
+    --sand-lt: #252118;
+    --card: #2C2720;
+    --navy: #0E1929;
+    --navy-lt: #162236;
+    --navy-muted: #8A9FB5;
+    --fg: #EBE5DA;
+    --muted: #9A918A;
+    --burnt: #D46830;
+    --burnt-dk: #B5521E;
+    --rule: #3A342C;
+  }
+}
+:root[data-theme="light"] {
+  --sand: #E8E2D6; --sand-lt: #F2EDE4; --card: #FDFAF6;
+  --navy: #1C2E47; --navy-lt: #253E5E; --navy-muted: #A4B5C6;
+  --fg: #211F1C; --muted: #6A6460; --burnt: #C4581F; --burnt-dk: #9E4415; --rule: #D2CAC0;
+}
+:root[data-theme="dark"] {
+  --sand: #1E1B17; --sand-lt: #252118; --card: #2C2720;
+  --navy: #0E1929; --navy-lt: #162236; --navy-muted: #8A9FB5;
+  --fg: #EBE5DA; --muted: #9A918A; --burnt: #D46830; --burnt-dk: #B5521E; --rule: #3A342C;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--sand); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 2.5rem;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--burnt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-mark svg { width: 16px; height: 16px; fill: #fff; }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--ui);
+  font-size: 0.675rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--navy-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+
+.nav-apply {
+  font-family: var(--ui);
+  font-size: 0.675rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--burnt);
+  color: #fff;
+  padding: 0.65rem 1.4rem;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.nav-apply:hover { background: var(--burnt-dk); }
+
+/* HERO */
+.hero {
+  padding: 6rem 2.5rem 5rem;
+  text-align: center;
+  background: var(--sand);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--rule), transparent);
+}
+
+.hero-kicker {
+  font-family: var(--ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-kicker::before,
+.hero-kicker::after {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: var(--burnt);
+}
+
+h1.hero-h {
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin: 0 auto 1.5rem;
+  text-wrap: balance;
+}
+
+h1.hero-h em {
+  font-style: italic;
+  color: var(--burnt);
+}
+
+.hero-sub {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+  max-width: 46ch;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--navy-lt); }
+
+.btn-secondary {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--muted); color: var(--fg); }
+
+/* PROGRAMS GRID */
+.programs {
+  padding: 5rem 2.5rem;
+}
+
+.sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.sec-label {
+  font-family: var(--ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  margin-bottom: 0.5rem;
+}
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: normal;
+  letter-spacing: -0.01em;
+}
+
+.sec-link {
+  font-family: var(--ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.sec-link:hover { color: var(--burnt); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 2rem;
+  border-left: 3px solid var(--rule);
+  transition: border-color 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { border-left-color: var(--burnt); }
+
+.card-tag {
+  font-family: var(--ui);
+  font-size: 0.575rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: normal;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.card-link {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  transition: color 0.2s, gap 0.2s;
+}
+.card-link:hover { color: var(--burnt); gap: 0.85rem; }
+
+/* ADVANCE HIGHLIGHT */
+.advance-strip {
+  background: var(--navy);
+  padding: 3.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+}
+
+.adv-left {}
+
+.adv-kicker {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--navy-muted);
+  margin-bottom: 0.75rem;
+}
+
+.adv-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: normal;
+  color: #fff;
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+}
+
+.adv-desc {
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  color: var(--navy-muted);
+  line-height: 1.75;
+  max-width: 48ch;
+}
+
+.adv-badges {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.adv-badge {
+  font-family: var(--ui);
+  font-size: 0.575rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid rgba(164, 181, 198, 0.35);
+  color: var(--navy-muted);
+  padding: 0.45rem 0.85rem;
+}
+
+.adv-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.btn-burnt {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--burnt);
+  color: #fff;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.2s;
+}
+.btn-burnt:hover { background: var(--burnt-dk); }
+
+.btn-ghost-white {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid rgba(164,181,198,0.35);
+  color: var(--navy-muted);
+  padding: 1rem 2rem;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost-white:hover { border-color: #fff; color: #fff; }
+
+/* STATS */
+.stats-row {
+  padding: 4rem 2.5rem;
+  background: var(--sand-lt);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sitem {
+  text-align: center;
+  padding: 1.5rem;
+  border-right: 1px solid var(--rule);
+}
+.sitem:last-child { border-right: none; }
+
+.snum {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: normal;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slabel {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* QUOTE */
+.quote-sec {
+  padding: 5rem 2.5rem;
+  text-align: center;
+}
+
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 4rem;
+  color: var(--rule);
+  line-height: 0.5;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.quote-text {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--fg);
+  max-width: 30ch;
+  margin: 0 auto 1.5rem;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.quote-attr {
+  font-family: var(--ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  padding: 3rem 2.5rem;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(164,181,198,0.2);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-tagline {
+  font-family: var(--ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy-muted);
+  line-height: 1.8;
+}
+
+.footer-cols {
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.footer-col-title {
+  font-family: var(--ui);
+  font-size: 0.575rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(164,181,198,0.55);
+  margin-bottom: 0.85rem;
+}
+
+.footer-col-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.footer-col-links a {
+  font-family: var(--ui);
+  font-size: 0.725rem;
+  color: var(--navy-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col-links a:hover { color: #fff; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: rgba(164,181,198,0.45);
+}
+
+.footer-address {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: rgba(164,181,198,0.45);
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .sitem { border-right: none; border-bottom: 1px solid var(--rule); }
+  .sitem:nth-child(2n) { }
+  .sitem:last-child { border-bottom: none; }
+  .advance-strip { grid-template-columns: 1fr; }
+  .adv-cta { flex-direction: row; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .footer-cols { gap: 2rem; }
+  .footer-top { flex-direction: column; }
+}
+
+@media (max-width: 540px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .hero { padding: 4rem 1.5rem 3.5rem; }
+  .programs { padding: 3rem 1.5rem; }
+  .advance-strip { padding: 2.5rem 1.5rem; }
+}
+</style>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="1" width="2" height="14"/>
+        <rect x="1" y="7" width="14" height="2"/>
+      </svg>
+    </div>
+    Gateway Seminary
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Programs</a></li>
+    <li><a href="#">ADVANCE</a></li>
+    <li><a href="#">Faculty</a></li>
+    <li><a href="#">Campuses</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#" class="nav-apply">Apply Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-kicker">Est. 1946 &middot; Ontario, California</div>
+  <h1 class="hero-h">
+    Where Theology<br>Meets <em>the Work.</em>
+  </h1>
+  <p class="hero-sub">Faithful Theology. Faithful Leaders. For Faithful Service. A seminary built for those already called — study alongside ministry, not before it.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-primary">Explore Programs</a>
+    <a href="#" class="btn-secondary">Request Info</a>
+  </div>
+</section>
+
+<section class="programs">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Academic Programs</div>
+      <h2 class="sec-title">Formation at Every Level</h2>
+    </div>
+    <a href="#" class="sec-link">View All Programs &rarr;</a>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-tag">Doctoral</div>
+      <h3 class="card-title">Doctor of Ministry</h3>
+      <p class="card-desc">Advanced pastoral formation for ministry leaders seeking deeper theological grounding and practical wisdom for congregation and community.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">Masters</div>
+      <h3 class="card-title">Master of Divinity</h3>
+      <p class="card-desc">The flagship degree for pastoral ministry — rigorous training in biblical languages, systematic theology, and church leadership.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">Masters</div>
+      <h3 class="card-title">Master of Global Engagement</h3>
+      <p class="card-desc">Equipping missionaries and cross-cultural ministers with theological depth to serve the nations faithfully and effectively.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">Masters</div>
+      <h3 class="card-title">Master of Biblical Counseling</h3>
+      <p class="card-desc">Scripture-rooted soul care training for those called to serve individuals, families, and communities with wisdom and compassion.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">Doctoral</div>
+      <h3 class="card-title">Doctor of Philosophy</h3>
+      <p class="card-desc">For scholars called to advance theological knowledge through rigorous academic research at the intersection of faith and scholarship.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+    <div class="card">
+      <div class="card-tag">Masters</div>
+      <h3 class="card-title">Master of Theological Studies</h3>
+      <p class="card-desc">A focused academic program for those seeking deep theological formation without a pastoral ministry track — for teachers, writers, and lay scholars.</p>
+      <a href="#" class="card-link">Learn more &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="advance-strip">
+  <div class="adv-left">
+    <div class="adv-kicker">ADVANCE Programs</div>
+    <h2 class="adv-title">Accessible Ministry Formation from $30 / Credit Hour</h2>
+    <p class="adv-desc">Certificates and diplomas designed for volunteers, church workers, and those exploring ministry — flexible, affordable, and rooted in the same theological rigor as our graduate programs.</p>
+    <div class="adv-badges">
+      <div class="adv-badge">12-hr Certificate</div>
+      <div class="adv-badge">24-hr Diploma</div>
+      <div class="adv-badge">48-hr Leadership Diploma</div>
+      <div class="adv-badge">18+ Ministry Tracks</div>
+    </div>
+  </div>
+  <div class="adv-cta">
+    <a href="#" class="btn-burnt">Explore ADVANCE</a>
+    <a href="#" class="btn-ghost-white">Learn More</a>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="sitem">
+    <div class="snum">80+</div>
+    <div class="slabel">Years of<br>formation</div>
+  </div>
+  <div class="sitem">
+    <div class="snum">#1</div>
+    <div class="slabel">Fastest growing<br>seminary, 2025</div>
+  </div>
+  <div class="sitem">
+    <div class="snum">18+</div>
+    <div class="slabel">Ministry<br>training tracks</div>
+  </div>
+  <div class="sitem">
+    <div class="snum">$30</div>
+    <div class="slabel">Per credit hour<br>ADVANCE programs</div>
+  </div>
+</div>
+
+<section class="quote-sec">
+  <span class="quote-mark">&ldquo;</span>
+  <p class="quote-text">Theology and practice are not rivals &mdash; they are partners in formation.</p>
+  <p class="quote-attr">Gateway Seminary &middot; Ontario, CA &middot; Since 1946</p>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="1" width="2" height="14"/>
+            <rect x="1" y="7" width="14" height="2"/>
+          </svg>
+        </div>
+        Gateway Seminary
+      </a>
+      <div class="footer-tagline">
+        Faithful Theology &middot; Faithful Leaders<br>
+        For Faithful Service
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-title">Programs</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Master of Divinity</a></li>
+          <li><a href="#">Doctor of Ministry</a></li>
+          <li><a href="#">ADVANCE Programs</a></li>
+          <li><a href="#">Online Programs</a></li>
+          <li><a href="#">All Programs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Admissions</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Apply Now</a></li>
+          <li><a href="#">Request Info</a></li>
+          <li><a href="#">Visit Campus</a></li>
+          <li><a href="#">Financial Aid</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Institution</div>
+        <ul class="footer-col-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Our Faculty</a></li>
+          <li><a href="#">Campuses</a></li>
+          <li><a href="#">Give</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2025 Gateway Seminary. All rights reserved.</div>
+    <div class="footer-address">3210 E. Guasti Rd., Ontario, CA 91761 &middot; (909) 687-1800</div>
+  </div>
+</footer>
