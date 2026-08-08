@@ -9,11 +9,11 @@
   --navy: #1C2E47;
   --navy-lt: #253E5E;
   --navy-muted: #A4B5C6;
-  --fg: #211F1C;
-  --muted: #6A6460;
+  --fg: #1A1714;
+  --muted: #4A4642;
   --burnt: #C4581F;
   --burnt-dk: #9E4415;
-  --rule: #D2CAC0;
+  --rule: #C8C2B8;
   --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --body: Verdana, Geneva, 'DejaVu Sans', sans-serif;
   --ui: 'Trebuchet MS', 'Gill Sans MT', Calibri, sans-serif;
@@ -21,34 +21,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --sand: #1E1B17;
-    --sand-lt: #252118;
-    --card: #2C2720;
-    --navy: #0E1929;
-    --navy-lt: #162236;
-    --navy-muted: #8A9FB5;
-    --fg: #EBE5DA;
-    --muted: #9A918A;
-    --burnt: #D46830;
-    --burnt-dk: #B5521E;
-    --rule: #3A342C;
+    --sand: #1E1B17; --sand-lt: #252118; --card: #2C2720;
+    --navy: #0E1929; --navy-lt: #162236; --navy-muted: #8A9FB5;
+    --fg: #EBE5DA; --muted: #A89F97; --burnt: #D46830; --burnt-dk: #B5521E; --rule: #3A342C;
   }
 }
 :root[data-theme="light"] {
   --sand: #E8E2D6; --sand-lt: #F2EDE4; --card: #FDFAF6;
   --navy: #1C2E47; --navy-lt: #253E5E; --navy-muted: #A4B5C6;
-  --fg: #211F1C; --muted: #6A6460; --burnt: #C4581F; --burnt-dk: #9E4415; --rule: #D2CAC0;
+  --fg: #1A1714; --muted: #4A4642; --burnt: #C4581F; --burnt-dk: #9E4415; --rule: #C8C2B8;
 }
 :root[data-theme="dark"] {
   --sand: #1E1B17; --sand-lt: #252118; --card: #2C2720;
   --navy: #0E1929; --navy-lt: #162236; --navy-muted: #8A9FB5;
-  --fg: #EBE5DA; --muted: #9A918A; --burnt: #D46830; --burnt-dk: #B5521E; --rule: #3A342C;
+  --fg: #EBE5DA; --muted: #A89F97; --burnt: #D46830; --burnt-dk: #B5521E; --rule: #3A342C;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--sand); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+body { background: var(--sand); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 
-/* NAV */
 nav {
   background: var(--navy);
   display: flex;
@@ -59,8 +50,8 @@ nav {
 
 .logo {
   font-family: var(--serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.14em;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
@@ -78,7 +69,6 @@ nav {
   justify-content: center;
   flex-shrink: 0;
 }
-
 .logo-mark svg { width: 16px; height: 16px; fill: #fff; }
 
 .nav-links {
@@ -88,8 +78,8 @@ nav {
 }
 .nav-links a {
   font-family: var(--ui);
-  font-size: 0.675rem;
-  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--navy-muted);
   text-decoration: none;
@@ -99,49 +89,35 @@ nav {
 
 .nav-apply {
   font-family: var(--ui);
-  font-size: 0.675rem;
-  letter-spacing: 0.15em;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   background: var(--burnt);
   color: #fff;
-  padding: 0.65rem 1.4rem;
+  padding: 0.7rem 1.5rem;
   text-decoration: none;
   font-weight: 700;
   transition: background 0.2s;
 }
 .nav-apply:hover { background: var(--burnt-dk); }
 
-/* HERO */
 .hero {
   padding: 6rem 2.5rem 5rem;
   text-align: center;
   background: var(--sand);
   border-bottom: 1px solid var(--rule);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  bottom: -2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--rule), transparent);
 }
 
 .hero-kicker {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.35em;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 1.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 .hero-kicker::before,
 .hero-kicker::after {
@@ -161,15 +137,11 @@ h1.hero-h {
   margin: 0 auto 1.5rem;
   text-wrap: balance;
 }
-
-h1.hero-h em {
-  font-style: italic;
-  color: var(--burnt);
-}
+h1.hero-h em { font-style: italic; color: var(--burnt); }
 
 .hero-sub {
   font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-style: italic;
   color: var(--muted);
   max-width: 46ch;
@@ -187,12 +159,12 @@ h1.hero-h em {
 
 .btn-primary {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   background: var(--navy);
   color: #fff;
-  padding: 0.9rem 2rem;
+  padding: 1rem 2rem;
   text-decoration: none;
   font-weight: 700;
   transition: background 0.2s;
@@ -201,22 +173,19 @@ h1.hero-h em {
 
 .btn-secondary {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   background: transparent;
   border: 1px solid var(--rule);
   color: var(--muted);
-  padding: 0.9rem 2rem;
+  padding: 1rem 2rem;
   text-decoration: none;
   transition: border-color 0.2s, color 0.2s;
 }
 .btn-secondary:hover { border-color: var(--muted); color: var(--fg); }
 
-/* PROGRAMS GRID */
-.programs {
-  padding: 5rem 2.5rem;
-}
+.programs { padding: 5rem 2.5rem; }
 
 .sec-header {
   display: flex;
@@ -228,8 +197,8 @@ h1.hero-h em {
 
 .sec-label {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.3em;
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 0.5rem;
@@ -244,8 +213,8 @@ h1.hero-h em {
 
 .sec-link {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
@@ -273,8 +242,8 @@ h1.hero-h em {
 
 .card-tag {
   font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 0.85rem;
@@ -283,14 +252,14 @@ h1.hero-h em {
 
 .card-title {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: normal;
   line-height: 1.35;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .card-desc {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.75;
   flex: 1;
@@ -299,8 +268,8 @@ h1.hero-h em {
 
 .card-link {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--navy);
   text-decoration: none;
@@ -312,7 +281,6 @@ h1.hero-h em {
 }
 .card-link:hover { color: var(--burnt); gap: 0.85rem; }
 
-/* ADVANCE HIGHLIGHT */
 .advance-strip {
   background: var(--navy);
   padding: 3.5rem 2.5rem;
@@ -322,12 +290,10 @@ h1.hero-h em {
   gap: 3rem;
 }
 
-.adv-left {}
-
 .adv-kicker {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--navy-muted);
   margin-bottom: 0.75rem;
@@ -338,13 +304,13 @@ h1.hero-h em {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: normal;
   color: #fff;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
   text-wrap: balance;
 }
 
 .adv-desc {
   font-family: var(--ui);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--navy-muted);
   line-height: 1.75;
   max-width: 48ch;
@@ -359,25 +325,25 @@ h1.hero-h em {
 
 .adv-badge {
   font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   border: 1px solid rgba(164, 181, 198, 0.35);
   color: var(--navy-muted);
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.9rem;
 }
 
 .adv-cta {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
   flex-shrink: 0;
 }
 
 .btn-burnt {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   background: var(--burnt);
   color: #fff;
@@ -391,8 +357,8 @@ h1.hero-h em {
 
 .btn-ghost-white {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   border: 1px solid rgba(164,181,198,0.35);
   color: var(--navy-muted);
@@ -403,7 +369,6 @@ h1.hero-h em {
 }
 .btn-ghost-white:hover { border-color: #fff; color: #fff; }
 
-/* STATS */
 .stats-row {
   padding: 4rem 2.5rem;
   background: var(--sand-lt);
@@ -426,20 +391,19 @@ h1.hero-h em {
   font-weight: normal;
   color: var(--navy);
   line-height: 1;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
 .slabel {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
   line-height: 1.6;
 }
 
-/* QUOTE */
 .quote-sec {
   padding: 5rem 2.5rem;
   text-align: center;
@@ -469,13 +433,12 @@ h1.hero-h em {
 
 .quote-attr {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* FOOTER */
 footer {
   background: var(--navy);
   padding: 3rem 2.5rem;
@@ -491,54 +454,43 @@ footer {
   flex-wrap: wrap;
 }
 
-.footer-brand {}
-
 .footer-logo {
   font-family: var(--serif);
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .footer-tagline {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--navy-muted);
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-.footer-cols {
-  display: flex;
-  gap: 4rem;
-  flex-wrap: wrap;
-}
+.footer-cols { display: flex; gap: 4rem; flex-wrap: wrap; }
 
 .footer-col-title {
   font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(164,181,198,0.55);
   margin-bottom: 0.85rem;
 }
 
-.footer-col-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
+.footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
 .footer-col-links a {
   font-family: var(--ui);
-  font-size: 0.725rem;
+  font-size: 0.85rem;
   color: var(--navy-muted);
   text-decoration: none;
   transition: color 0.2s;
@@ -555,15 +507,13 @@ footer {
 
 .footer-copy {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
   color: rgba(164,181,198,0.45);
 }
 
 .footer-address {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
   color: rgba(164,181,198,0.45);
   text-align: right;
 }
@@ -572,7 +522,6 @@ footer {
   .cards-grid { grid-template-columns: 1fr 1fr; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .sitem { border-right: none; border-bottom: 1px solid var(--rule); }
-  .sitem:nth-child(2n) { }
   .sitem:last-child { border-bottom: none; }
   .advance-strip { grid-template-columns: 1fr; }
   .adv-cta { flex-direction: row; }
@@ -664,7 +613,7 @@ footer {
     <div class="card">
       <div class="card-tag">Masters</div>
       <h3 class="card-title">Master of Theological Studies</h3>
-      <p class="card-desc">A focused academic program for those seeking deep theological formation without a pastoral ministry track — for teachers, writers, and lay scholars.</p>
+      <p class="card-desc">A focused academic program for teachers, writers, and lay scholars seeking deep theological formation without a pastoral track.</p>
       <a href="#" class="card-link">Learn more &rarr;</a>
     </div>
   </div>
