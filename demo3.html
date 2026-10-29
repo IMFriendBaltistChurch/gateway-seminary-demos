@@ -1,4 +1,5 @@
 <title>Gateway Seminary — Confluence</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231C2E47' rx='4'/><rect x='14' y='5' width='4' height='22' fill='%23F2EDE4'/><rect x='7' y='12' width='18' height='4' fill='%23F2EDE4'/></svg>">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -10,43 +11,22 @@
   --navy-lt: #253E5E;
   --navy-muted: #A4B5C6;
   --fg: #211F1C;
-  --muted: #6A6460;
+  --muted: #4E4A47;
   --burnt: #C4581F;
   --burnt-dk: #9E4415;
   --rule: #D2CAC0;
   --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  --body: Verdana, Geneva, 'DejaVu Sans', sans-serif;
+  --body: Verdana, Geneva, sans-serif;
   --ui: 'Trebuchet MS', 'Gill Sans MT', Calibri, sans-serif;
 }
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --sand: #1E1B17;
-    --sand-lt: #252118;
-    --card: #2C2720;
-    --navy: #0E1929;
-    --navy-lt: #162236;
-    --navy-muted: #8A9FB5;
-    --fg: #EBE5DA;
-    --muted: #9A918A;
-    --burnt: #D46830;
-    --burnt-dk: #B5521E;
-    --rule: #3A342C;
-  }
+  :root { --sand:#1E1B17;--sand-lt:#252118;--card:#2C2720;--navy:#0E1929;--navy-lt:#162236;--navy-muted:#8A9FB5;--fg:#EBE5DA;--muted:#9A918A;--burnt:#D46830;--burnt-dk:#B5521E;--rule:#3A342C; }
 }
-:root[data-theme="light"] {
-  --sand: #E8E2D6; --sand-lt: #F2EDE4; --card: #FDFAF6;
-  --navy: #1C2E47; --navy-lt: #253E5E; --navy-muted: #A4B5C6;
-  --fg: #211F1C; --muted: #6A6460; --burnt: #C4581F; --burnt-dk: #9E4415; --rule: #D2CAC0;
-}
-:root[data-theme="dark"] {
-  --sand: #1E1B17; --sand-lt: #252118; --card: #2C2720;
-  --navy: #0E1929; --navy-lt: #162236; --navy-muted: #8A9FB5;
-  --fg: #EBE5DA; --muted: #9A918A; --burnt: #D46830; --burnt-dk: #B5521E; --rule: #3A342C;
-}
+:root[data-theme="light"] { --sand:#E8E2D6;--sand-lt:#F2EDE4;--card:#FDFAF6;--navy:#1C2E47;--navy-lt:#253E5E;--navy-muted:#A4B5C6;--fg:#211F1C;--muted:#4E4A47;--burnt:#C4581F;--burnt-dk:#9E4415;--rule:#D2CAC0; }
+:root[data-theme="dark"]  { --sand:#1E1B17;--sand-lt:#252118;--card:#2C2720;--navy:#0E1929;--navy-lt:#162236;--navy-muted:#8A9FB5;--fg:#EBE5DA;--muted:#9A918A;--burnt:#D46830;--burnt-dk:#B5521E;--rule:#3A342C; }
 
 html { scroll-behavior: smooth; }
-body { background: var(--sand); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+body { background: var(--sand); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 
 /* NAV */
 nav {
@@ -54,62 +34,118 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.15rem 2.5rem;
+  padding: 1.1rem 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  gap: 1rem;
 }
 
 .logo {
   font-family: var(--serif);
-  font-size: 0.95rem;
-  letter-spacing: 0.14em;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
-
 .logo-mark {
-  width: 32px;
-  height: 32px;
+  width: 30px; height: 30px;
   background: var(--burnt);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-
-.logo-mark svg { width: 16px; height: 16px; fill: #fff; }
+.logo-mark svg { width: 14px; height: 14px; fill: #fff; }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 0;
   list-style: none;
+  align-items: stretch;
 }
-.nav-links a {
+.nav-links > li { position: relative; }
+
+.nav-links > li > a {
   font-family: var(--ui);
-  font-size: 0.675rem;
-  letter-spacing: 0.15em;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--navy-muted);
   text-decoration: none;
+  padding: 0.4rem 1rem;
+  display: block;
+  white-space: nowrap;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: #fff; }
+.nav-links > li > a:hover,
+.nav-links > li:hover > a { color: #fff; }
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  background: var(--navy-lt);
+  border-top: 2px solid var(--burnt);
+  min-width: 230px;
+  list-style: none;
+  z-index: 400;
+  padding: 0.5rem 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.nav-links > li:hover .dropdown { display: block; }
+
+.dropdown li a {
+  display: block;
+  padding: 0.55rem 1.25rem;
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  color: var(--navy-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+.dropdown li a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
 
 .nav-apply {
   font-family: var(--ui);
-  font-size: 0.675rem;
-  letter-spacing: 0.15em;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   background: var(--burnt);
   color: #fff;
   padding: 0.65rem 1.4rem;
   text-decoration: none;
   font-weight: 700;
+  white-space: nowrap;
   transition: background 0.2s;
 }
 .nav-apply:hover { background: var(--burnt-dk); }
+
+.theme-toggle {
+  background: none;
+  border: 1px solid rgba(164,181,198,0.35);
+  color: var(--navy-muted);
+  width: 38px; height: 38px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: rgba(164,181,198,0.7); }
 
 /* HERO */
 .hero {
@@ -118,24 +154,12 @@ nav {
   background: var(--sand);
   border-bottom: 1px solid var(--rule);
   position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  bottom: -2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--rule), transparent);
 }
 
 .hero-kicker {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.35em;
+  font-size: 0.875rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 1.5rem;
@@ -143,13 +167,7 @@ nav {
   align-items: center;
   gap: 0.75rem;
 }
-.hero-kicker::before,
-.hero-kicker::after {
-  content: '';
-  width: 1.5rem;
-  height: 1px;
-  background: var(--burnt);
-}
+.hero-kicker::before, .hero-kicker::after { content:'';width:1.5rem;height:1px;background:var(--burnt); }
 
 h1.hero-h {
   font-family: var(--serif);
@@ -161,15 +179,11 @@ h1.hero-h {
   margin: 0 auto 1.5rem;
   text-wrap: balance;
 }
-
-h1.hero-h em {
-  font-style: italic;
-  color: var(--burnt);
-}
+h1.hero-h em { font-style: italic; color: var(--burnt); }
 
 .hero-sub {
   font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-style: italic;
   color: var(--muted);
   max-width: 46ch;
@@ -178,21 +192,16 @@ h1.hero-h em {
   text-wrap: balance;
 }
 
-.hero-btns {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+.hero-btns { display:flex;gap:1rem;justify-content:center;flex-wrap:wrap; }
 
 .btn-primary {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   background: var(--navy);
   color: #fff;
-  padding: 0.9rem 2rem;
+  padding: 1rem 2rem;
   text-decoration: none;
   font-weight: 700;
   transition: background 0.2s;
@@ -201,22 +210,19 @@ h1.hero-h em {
 
 .btn-secondary {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  background: transparent;
   border: 1px solid var(--rule);
   color: var(--muted);
-  padding: 0.9rem 2rem;
+  padding: 1rem 2rem;
   text-decoration: none;
   transition: border-color 0.2s, color 0.2s;
 }
 .btn-secondary:hover { border-color: var(--muted); color: var(--fg); }
 
-/* PROGRAMS GRID */
-.programs {
-  padding: 5rem 2.5rem;
-}
+/* PROGRAMS */
+.programs { padding: 5rem 2.5rem; }
 
 .sec-header {
   display: flex;
@@ -225,27 +231,24 @@ h1.hero-h em {
   margin-bottom: 2rem;
   gap: 1rem;
 }
-
 .sec-label {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.3em;
+  font-size: 0.875rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 0.5rem;
 }
-
 .sec-title {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   font-weight: normal;
   letter-spacing: -0.01em;
 }
-
 .sec-link {
   font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
@@ -273,34 +276,31 @@ h1.hero-h em {
 
 .card-tag {
   font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--burnt);
   margin-bottom: 0.85rem;
   font-weight: 700;
 }
-
 .card-title {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: normal;
   line-height: 1.35;
   margin-bottom: 0.75rem;
 }
-
 .card-desc {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--muted);
   line-height: 1.75;
   flex: 1;
   margin-bottom: 1.5rem;
 }
-
 .card-link {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--navy);
   text-decoration: none;
@@ -312,7 +312,7 @@ h1.hero-h em {
 }
 .card-link:hover { color: var(--burnt); gap: 0.85rem; }
 
-/* ADVANCE HIGHLIGHT */
+/* ADVANCE STRIP */
 .advance-strip {
   background: var(--navy);
   padding: 3.5rem 2.5rem;
@@ -321,18 +321,14 @@ h1.hero-h em {
   align-items: center;
   gap: 3rem;
 }
-
-.adv-left {}
-
 .adv-kicker {
   font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
+  font-size: 0.875rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--navy-muted);
   margin-bottom: 0.75rem;
 }
-
 .adv-title {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -341,43 +337,29 @@ h1.hero-h em {
   margin-bottom: 0.75rem;
   text-wrap: balance;
 }
-
 .adv-desc {
   font-family: var(--ui);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   color: var(--navy-muted);
   line-height: 1.75;
   max-width: 48ch;
 }
-
-.adv-badges {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-  flex-wrap: wrap;
-}
-
+.adv-badges { display:flex;gap:0.75rem;margin-top:1.25rem;flex-wrap:wrap; }
 .adv-badge {
   font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  border: 1px solid rgba(164, 181, 198, 0.35);
+  border: 1px solid rgba(164,181,198,0.35);
   color: var(--navy-muted);
   padding: 0.45rem 0.85rem;
 }
-
-.adv-cta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
+.adv-cta { display:flex;flex-direction:column;gap:0.75rem;flex-shrink:0; }
 
 .btn-burnt {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   background: var(--burnt);
   color: #fff;
@@ -391,8 +373,8 @@ h1.hero-h em {
 
 .btn-ghost-white {
   font-family: var(--ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   border: 1px solid rgba(164,181,198,0.35);
   color: var(--navy-muted);
@@ -401,7 +383,7 @@ h1.hero-h em {
   text-align: center;
   transition: border-color 0.2s, color 0.2s;
 }
-.btn-ghost-white:hover { border-color: #fff; color: #fff; }
+.btn-ghost-white:hover { border-color:#fff; color:#fff; }
 
 /* STATS */
 .stats-row {
@@ -412,75 +394,19 @@ h1.hero-h em {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-
-.sitem {
-  text-align: center;
-  padding: 1.5rem;
-  border-right: 1px solid var(--rule);
-}
-.sitem:last-child { border-right: none; }
-
-.snum {
-  font-family: var(--serif);
-  font-size: 3rem;
-  font-weight: normal;
-  color: var(--navy);
-  line-height: 1;
-  margin-bottom: 0.4rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.slabel {
-  font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1.6;
-}
+.sitem { text-align:center;padding:1.5rem;border-right:1px solid var(--rule); }
+.sitem:last-child { border-right:none; }
+.snum { font-family:var(--serif);font-size:3rem;font-weight:normal;color:var(--navy);line-height:1;margin-bottom:0.4rem;font-variant-numeric:tabular-nums; }
+.slabel { font-family:var(--ui);font-size:0.875rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);line-height:1.6; }
 
 /* QUOTE */
-.quote-sec {
-  padding: 5rem 2.5rem;
-  text-align: center;
-}
-
-.quote-mark {
-  font-family: var(--serif);
-  font-size: 4rem;
-  color: var(--rule);
-  line-height: 0.5;
-  margin-bottom: 1.5rem;
-  display: block;
-}
-
-.quote-text {
-  font-family: var(--serif);
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
-  font-weight: normal;
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--fg);
-  max-width: 30ch;
-  margin: 0 auto 1.5rem;
-  text-wrap: balance;
-  letter-spacing: -0.01em;
-}
-
-.quote-attr {
-  font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+.quote-sec { padding:5rem 2.5rem;text-align:center; }
+.quote-mark { font-family:var(--serif);font-size:4rem;color:var(--rule);line-height:0.5;margin-bottom:1.5rem;display:block; }
+.quote-text { font-family:var(--serif);font-size:clamp(1.25rem,2.5vw,2rem);font-weight:normal;font-style:italic;line-height:1.5;color:var(--fg);max-width:30ch;margin:0 auto 1.5rem;text-wrap:balance;letter-spacing:-0.01em; }
+.quote-attr { font-family:var(--ui);font-size:0.875rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted); }
 
 /* FOOTER */
-footer {
-  background: var(--navy);
-  padding: 3rem 2.5rem;
-}
-
+footer { background: var(--navy); padding: 3rem 2.5rem; }
 .footer-top {
   display: flex;
   justify-content: space-between;
@@ -490,13 +416,10 @@ footer {
   margin-bottom: 2rem;
   flex-wrap: wrap;
 }
-
-.footer-brand {}
-
 .footer-logo {
   font-family: var(--serif);
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
   text-decoration: none;
@@ -505,93 +428,38 @@ footer {
   gap: 0.85rem;
   margin-bottom: 0.75rem;
 }
-
-.footer-tagline {
-  font-family: var(--ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--navy-muted);
-  line-height: 1.8;
-}
-
-.footer-cols {
-  display: flex;
-  gap: 4rem;
-  flex-wrap: wrap;
-}
-
-.footer-col-title {
-  font-family: var(--ui);
-  font-size: 0.575rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(164,181,198,0.55);
-  margin-bottom: 0.85rem;
-}
-
-.footer-col-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.footer-col-links a {
-  font-family: var(--ui);
-  font-size: 0.725rem;
-  color: var(--navy-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.footer-col-links a:hover { color: #fff; }
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.footer-copy {
-  font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: rgba(164,181,198,0.45);
-}
-
-.footer-address {
-  font-family: var(--ui);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: rgba(164,181,198,0.45);
-  text-align: right;
-}
+.footer-tagline { font-family:var(--ui);font-size:0.875rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--navy-muted);line-height:1.8; }
+.footer-cols { display:flex;gap:4rem;flex-wrap:wrap; }
+.footer-col-title { font-family:var(--ui);font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(164,181,198,0.55);margin-bottom:0.85rem; }
+.footer-col-links { list-style:none;display:flex;flex-direction:column;gap:0.5rem; }
+.footer-col-links a { font-family:var(--ui);font-size:0.875rem;color:var(--navy-muted);text-decoration:none;transition:color 0.2s; }
+.footer-col-links a:hover { color:#fff; }
+.footer-bottom { display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap; }
+.footer-copy { font-family:var(--ui);font-size:0.8rem;letter-spacing:0.06em;color:rgba(164,181,198,0.45); }
+.footer-address { font-family:var(--ui);font-size:0.8rem;letter-spacing:0.06em;color:rgba(164,181,198,0.45);text-align:right; }
 
 @media (max-width: 860px) {
-  .cards-grid { grid-template-columns: 1fr 1fr; }
-  .stats-row { grid-template-columns: repeat(2, 1fr); }
-  .sitem { border-right: none; border-bottom: 1px solid var(--rule); }
-  .sitem:nth-child(2n) { }
-  .sitem:last-child { border-bottom: none; }
-  .advance-strip { grid-template-columns: 1fr; }
-  .adv-cta { flex-direction: row; }
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  .footer-cols { gap: 2rem; }
-  .footer-top { flex-direction: column; }
+  .cards-grid { grid-template-columns:1fr 1fr; }
+  .stats-row { grid-template-columns:repeat(2,1fr); }
+  .sitem { border-right:none;border-bottom:1px solid var(--rule); }
+  .sitem:last-child { border-bottom:none; }
+  .advance-strip { grid-template-columns:1fr; }
+  .adv-cta { flex-direction:row; }
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .footer-cols { gap:2rem; }
+  .footer-top { flex-direction:column; }
 }
-
 @media (max-width: 540px) {
-  .cards-grid { grid-template-columns: 1fr; }
-  .hero { padding: 4rem 1.5rem 3.5rem; }
-  .programs { padding: 3rem 1.5rem; }
-  .advance-strip { padding: 2.5rem 1.5rem; }
+  .cards-grid { grid-template-columns:1fr; }
+  .hero { padding:4rem 1.5rem 3.5rem; }
+  .programs { padding:3rem 1.5rem; }
+  .advance-strip { padding:2.5rem 1.5rem; }
 }
 </style>
 
 <nav>
-  <a href="#" class="logo">
+  <a href="https://www.gs.edu/" class="logo">
     <div class="logo-mark">
       <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
         <rect x="7" y="1" width="2" height="14"/>
@@ -601,24 +469,71 @@ footer {
     Gateway Seminary
   </a>
   <ul class="nav-links">
-    <li><a href="#">Programs</a></li>
-    <li><a href="#">ADVANCE</a></li>
-    <li><a href="#">Faculty</a></li>
-    <li><a href="#">Campuses</a></li>
-    <li><a href="#">About</a></li>
+    <li>
+      <a href="https://www.gs.edu/about/">About</a>
+      <ul class="dropdown">
+        <li><a href="https://www.gs.edu/about/mission/">Our Mission</a></li>
+        <li><a href="https://www.gs.edu/about/president/">President</a></li>
+        <li><a href="https://www.gs.edu/about/history/">History</a></li>
+        <li><a href="https://www.gs.edu/about/locations/">Locations</a></li>
+        <li><a href="https://www.gs.edu/about/events/">Events</a></li>
+        <li><a href="https://www.gs.edu/about/contact/">Contact Us</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://www.gs.edu/academics/">Academics</a>
+      <ul class="dropdown">
+        <li><a href="https://www.gs.edu/academics/masters/">Master's Programs</a></li>
+        <li><a href="https://www.gs.edu/academics/masters/master-of-divinity/">Master of Divinity</a></li>
+        <li><a href="https://www.gs.edu/academics/doctoral-programs/">Doctoral Programs</a></li>
+        <li><a href="https://www.gs.edu/academics/advance-programs/">ADVANCE Programs</a></li>
+        <li><a href="https://www.gs.edu/academics/online-programs/">Online Programs</a></li>
+        <li><a href="https://www.gs.edu/academics/certificates/">Certificates &amp; Diplomas</a></li>
+        <li><a href="https://www.gs.edu/academics/faculty-directory/">Faculty Directory</a></li>
+        <li><a href="https://www.gs.edu/academics/catalog/">Academic Catalog</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://www.gs.edu/admissions/">Admissions</a>
+      <ul class="dropdown">
+        <li><a href="https://enroll.gs.edu/apply/">Apply Now</a></li>
+        <li><a href="https://www.gs.edu/admissions/visit/">Visit Us</a></li>
+        <li><a href="https://www.gs.edu/admissions/scholarships/">Scholarships</a></li>
+        <li><a href="https://www.gs.edu/admissions/tuition/">Tuition &amp; Fees</a></li>
+        <li><a href="https://www.gs.edu/admissions/housing/">Housing</a></li>
+        <li><a href="https://www.gs.edu/admissions/international/">International Students</a></li>
+      </ul>
+    </li>
+    <li><a href="https://www.gs.edu/press/">Press</a></li>
+    <li><a href="https://www.gs.edu/give/">Give</a></li>
   </ul>
-  <a href="#" class="nav-apply">Apply Now</a>
+  <div class="nav-right">
+    <a href="https://enroll.gs.edu/apply/" class="nav-apply">Apply Now</a>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+  </div>
 </nav>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  const saved = localStorage.getItem('theme') || 'light';
+  root.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+  function toggleTheme() {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  }
+</script>
 
 <section class="hero">
   <div class="hero-kicker">Est. 1946 &middot; Ontario, California</div>
-  <h1 class="hero-h">
-    Where Theology<br>Meets <em>the Work.</em>
-  </h1>
+  <h1 class="hero-h">Where Theology<br>Meets <em>the Work.</em></h1>
   <p class="hero-sub">Faithful Theology. Faithful Leaders. For Faithful Service. A seminary built for those already called — study alongside ministry, not before it.</p>
   <div class="hero-btns">
-    <a href="#" class="btn-primary">Explore Programs</a>
-    <a href="#" class="btn-secondary">Request Info</a>
+    <a href="https://www.gs.edu/academics/" class="btn-primary">Explore Programs</a>
+    <a href="https://gateway-seminary-enrollment.appointlet.com/" class="btn-secondary">Request Info</a>
   </div>
 </section>
 
@@ -628,44 +543,44 @@ footer {
       <div class="sec-label">Academic Programs</div>
       <h2 class="sec-title">Formation at Every Level</h2>
     </div>
-    <a href="#" class="sec-link">View All Programs &rarr;</a>
+    <a href="https://www.gs.edu/academics/" class="sec-link">View All &rarr;</a>
   </div>
   <div class="cards-grid">
     <div class="card">
       <div class="card-tag">Doctoral</div>
       <h3 class="card-title">Doctor of Ministry</h3>
       <p class="card-desc">Advanced pastoral formation for ministry leaders seeking deeper theological grounding and practical wisdom for congregation and community.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <a href="https://www.gs.edu/academics/doctoral-programs/" class="card-link">Learn more &rarr;</a>
     </div>
     <div class="card">
       <div class="card-tag">Masters</div>
       <h3 class="card-title">Master of Divinity</h3>
       <p class="card-desc">The flagship degree for pastoral ministry — rigorous training in biblical languages, systematic theology, and church leadership.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <a href="https://www.gs.edu/academics/masters/master-of-divinity/" class="card-link">Learn more &rarr;</a>
     </div>
     <div class="card">
       <div class="card-tag">Masters</div>
       <h3 class="card-title">Master of Global Engagement</h3>
       <p class="card-desc">Equipping missionaries and cross-cultural ministers with theological depth to serve the nations faithfully and effectively.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <a href="https://www.gs.edu/academics/masters/" class="card-link">Learn more &rarr;</a>
     </div>
     <div class="card">
       <div class="card-tag">Masters</div>
       <h3 class="card-title">Master of Biblical Counseling</h3>
       <p class="card-desc">Scripture-rooted soul care training for those called to serve individuals, families, and communities with wisdom and compassion.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <a href="https://www.gs.edu/academics/masters/" class="card-link">Learn more &rarr;</a>
     </div>
     <div class="card">
       <div class="card-tag">Doctoral</div>
       <h3 class="card-title">Doctor of Philosophy</h3>
       <p class="card-desc">For scholars called to advance theological knowledge through rigorous academic research at the intersection of faith and scholarship.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <a href="https://www.gs.edu/academics/doctoral-programs/" class="card-link">Learn more &rarr;</a>
     </div>
     <div class="card">
       <div class="card-tag">Masters</div>
       <h3 class="card-title">Master of Theological Studies</h3>
-      <p class="card-desc">A focused academic program for those seeking deep theological formation without a pastoral ministry track — for teachers, writers, and lay scholars.</p>
-      <a href="#" class="card-link">Learn more &rarr;</a>
+      <p class="card-desc">A focused academic program for those seeking deep theological formation — for teachers, writers, and lay scholars.</p>
+      <a href="https://www.gs.edu/academics/masters/" class="card-link">Learn more &rarr;</a>
     </div>
   </div>
 </section>
@@ -674,7 +589,7 @@ footer {
   <div class="adv-left">
     <div class="adv-kicker">ADVANCE Programs</div>
     <h2 class="adv-title">Accessible Ministry Formation from $30 / Credit Hour</h2>
-    <p class="adv-desc">Certificates and diplomas designed for volunteers, church workers, and those exploring ministry — flexible, affordable, and rooted in the same theological rigor as our graduate programs.</p>
+    <p class="adv-desc">Certificates and diplomas designed for volunteers, church workers, and those exploring ministry — flexible, affordable, rooted in the same theological rigor as our graduate programs.</p>
     <div class="adv-badges">
       <div class="adv-badge">12-hr Certificate</div>
       <div class="adv-badge">24-hr Diploma</div>
@@ -683,28 +598,16 @@ footer {
     </div>
   </div>
   <div class="adv-cta">
-    <a href="#" class="btn-burnt">Explore ADVANCE</a>
-    <a href="#" class="btn-ghost-white">Learn More</a>
+    <a href="https://www.gs.edu/academics/advance-programs/" class="btn-burnt">Explore ADVANCE</a>
+    <a href="https://gateway-seminary-enrollment.appointlet.com/" class="btn-ghost-white">Request Info</a>
   </div>
 </div>
 
 <div class="stats-row">
-  <div class="sitem">
-    <div class="snum">80+</div>
-    <div class="slabel">Years of<br>formation</div>
-  </div>
-  <div class="sitem">
-    <div class="snum">#1</div>
-    <div class="slabel">Fastest growing<br>seminary, 2025</div>
-  </div>
-  <div class="sitem">
-    <div class="snum">18+</div>
-    <div class="slabel">Ministry<br>training tracks</div>
-  </div>
-  <div class="sitem">
-    <div class="snum">$30</div>
-    <div class="slabel">Per credit hour<br>ADVANCE programs</div>
-  </div>
+  <div class="sitem"><div class="snum">80+</div><div class="slabel">Years of<br>formation</div></div>
+  <div class="sitem"><div class="snum">#1</div><div class="slabel">Fastest growing<br>seminary, 2025</div></div>
+  <div class="sitem"><div class="snum">18+</div><div class="slabel">Ministry<br>training tracks</div></div>
+  <div class="sitem"><div class="snum">$30</div><div class="slabel">Per credit hour<br>ADVANCE programs</div></div>
 </div>
 
 <section class="quote-sec">
@@ -716,47 +619,41 @@ footer {
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <a href="#" class="footer-logo">
+      <a href="https://www.gs.edu/" class="footer-logo">
         <div class="logo-mark">
-          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-            <rect x="7" y="1" width="2" height="14"/>
-            <rect x="1" y="7" width="14" height="2"/>
-          </svg>
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="1" width="2" height="14"/><rect x="1" y="7" width="14" height="2"/></svg>
         </div>
         Gateway Seminary
       </a>
-      <div class="footer-tagline">
-        Faithful Theology &middot; Faithful Leaders<br>
-        For Faithful Service
-      </div>
+      <div class="footer-tagline">Faithful Theology &middot; Faithful Leaders<br>For Faithful Service</div>
     </div>
     <div class="footer-cols">
       <div>
         <div class="footer-col-title">Programs</div>
         <ul class="footer-col-links">
-          <li><a href="#">Master of Divinity</a></li>
-          <li><a href="#">Doctor of Ministry</a></li>
-          <li><a href="#">ADVANCE Programs</a></li>
-          <li><a href="#">Online Programs</a></li>
-          <li><a href="#">All Programs</a></li>
+          <li><a href="https://www.gs.edu/academics/masters/master-of-divinity/">Master of Divinity</a></li>
+          <li><a href="https://www.gs.edu/academics/doctoral-programs/">Doctor of Ministry</a></li>
+          <li><a href="https://www.gs.edu/academics/advance-programs/">ADVANCE Programs</a></li>
+          <li><a href="https://www.gs.edu/academics/online-programs/">Online Programs</a></li>
+          <li><a href="https://www.gs.edu/academics/">All Programs</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Admissions</div>
         <ul class="footer-col-links">
-          <li><a href="#">Apply Now</a></li>
-          <li><a href="#">Request Info</a></li>
-          <li><a href="#">Visit Campus</a></li>
-          <li><a href="#">Financial Aid</a></li>
+          <li><a href="https://enroll.gs.edu/apply/">Apply Now</a></li>
+          <li><a href="https://gateway-seminary-enrollment.appointlet.com/">Request Info</a></li>
+          <li><a href="https://www.gs.edu/admissions/visit/">Visit Campus</a></li>
+          <li><a href="https://www.gs.edu/admissions/tuition/">Tuition &amp; Fees</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Institution</div>
         <ul class="footer-col-links">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Our Faculty</a></li>
-          <li><a href="#">Campuses</a></li>
-          <li><a href="#">Give</a></li>
+          <li><a href="https://www.gs.edu/about/">About</a></li>
+          <li><a href="https://www.gs.edu/academics/faculty-directory/">Faculty</a></li>
+          <li><a href="https://www.gs.edu/about/locations/">Locations</a></li>
+          <li><a href="https://www.gs.edu/give/">Give</a></li>
         </ul>
       </div>
     </div>
